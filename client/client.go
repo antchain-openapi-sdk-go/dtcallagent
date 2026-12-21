@@ -8,9 +8,9 @@ import (
 	antchainutil "github.com/antchain-openapi-sdk-go/antchain-util/service"
 )
 
-/**
- * Model for initing client
- */
+// Description:
+//
+// Model for initing client
 type Config struct {
 	// accesskey id
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
@@ -19,26 +19,66 @@ type Config struct {
 	// security token
 	SecurityToken *string `json:"securityToken,omitempty" xml:"securityToken,omitempty"`
 	// http protocol
+	//
+	// example:
+	//
+	// http
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
 	// read timeout
+	//
+	// example:
+	//
+	// 10
 	ReadTimeout *int `json:"readTimeout,omitempty" xml:"readTimeout,omitempty"`
 	// connect timeout
+	//
+	// example:
+	//
+	// 10
 	ConnectTimeout *int `json:"connectTimeout,omitempty" xml:"connectTimeout,omitempty"`
 	// http proxy
+	//
+	// example:
+	//
+	// http://localhost
 	HttpProxy *string `json:"httpProxy,omitempty" xml:"httpProxy,omitempty"`
 	// https proxy
+	//
+	// example:
+	//
+	// https://localhost
 	HttpsProxy *string `json:"httpsProxy,omitempty" xml:"httpsProxy,omitempty"`
 	// endpoint
+	//
+	// example:
+	//
+	// cs.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
 	// proxy white list
+	//
+	// example:
+	//
+	// http://localhost
 	NoProxy *string `json:"noProxy,omitempty" xml:"noProxy,omitempty"`
 	// max idle conns
+	//
+	// example:
+	//
+	// 3
 	MaxIdleConns *int `json:"maxIdleConns,omitempty" xml:"maxIdleConns,omitempty"`
 	// user agent
+	//
+	// example:
+	//
+	// Alibabacloud/1
 	UserAgent *string `json:"userAgent,omitempty" xml:"userAgent,omitempty"`
 	// socks5 proxy
 	Socks5Proxy *string `json:"socks5Proxy,omitempty" xml:"socks5Proxy,omitempty"`
 	// socks5 network
+	//
+	// example:
+	//
+	// TCP
 	Socks5NetWork *string `json:"socks5NetWork,omitempty" xml:"socks5NetWork,omitempty"`
 	// 长链接最大空闲时长
 	MaxIdleTimeMillis *int `json:"maxIdleTimeMillis,omitempty" xml:"maxIdleTimeMillis,omitempty"`
@@ -145,6 +185,80 @@ func (s *Config) SetMaxRequests(v int) *Config {
 
 func (s *Config) SetMaxRequestsPerHost(v int) *Config {
 	s.MaxRequestsPerHost = &v
+	return s
+}
+
+// 外呼任务简单对象
+type OutcallTask struct {
+	// 任务编码
+	// example:
+	//
+	// task_123
+	Code *string `json:"code,omitempty" xml:"code,omitempty" require:"true"`
+	// 任务名称
+	// example:
+	//
+	// 催收外呼任务
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+}
+
+func (s OutcallTask) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OutcallTask) GoString() string {
+	return s.String()
+}
+
+func (s *OutcallTask) SetCode(v string) *OutcallTask {
+	s.Code = &v
+	return s
+}
+
+func (s *OutcallTask) SetName(v string) *OutcallTask {
+	s.Name = &v
+	return s
+}
+
+// 触达用户
+type Customer struct {
+	// 用户手机号
+	// example:
+	//
+	// 0571****5678
+	PhoneNumber *string `json:"phone_number,omitempty" xml:"phone_number,omitempty" require:"true"`
+	// 用户业务 ID，回执中透出，需保证唯一
+	// example:
+	//
+	// 12313156789654
+	BizId *string `json:"biz_id,omitempty" xml:"biz_id,omitempty" require:"true"`
+	// 扩展业务字段，可用于变量参数和回执透出 json格式字符串
+	// example:
+	//
+	// {"name":"张三"}
+	BizProperties *string `json:"biz_properties,omitempty" xml:"biz_properties,omitempty"`
+}
+
+func (s Customer) String() string {
+	return tea.Prettify(s)
+}
+
+func (s Customer) GoString() string {
+	return s.String()
+}
+
+func (s *Customer) SetPhoneNumber(v string) *Customer {
+	s.PhoneNumber = &v
+	return s
+}
+
+func (s *Customer) SetBizId(v string) *Customer {
+	s.BizId = &v
+	return s
+}
+
+func (s *Customer) SetBizProperties(v string) *Customer {
+	s.BizProperties = &v
 	return s
 }
 
@@ -639,6 +753,564 @@ func (s *SendVoiceserviceSmartcallResponse) SetCallId(v string) *SendVoiceservic
 	return s
 }
 
+type QueryTaskRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 租户id
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 实例编码
+	InstanceCode *string `json:"instance_code,omitempty" xml:"instance_code,omitempty" require:"true"`
+	// 任务名称，支持模糊匹配
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s QueryTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTaskRequest) SetAuthToken(v string) *QueryTaskRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryTaskRequest) SetTenantId(v string) *QueryTaskRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *QueryTaskRequest) SetInstanceCode(v string) *QueryTaskRequest {
+	s.InstanceCode = &v
+	return s
+}
+
+func (s *QueryTaskRequest) SetName(v string) *QueryTaskRequest {
+	s.Name = &v
+	return s
+}
+
+type QueryTaskResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 请求唯一id
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
+	// 是否成功
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+	// 任务列表
+	Data []*OutcallTask `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+}
+
+func (s QueryTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryTaskResponse) SetReqMsgId(v string) *QueryTaskResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryTaskResponse) SetResultCode(v string) *QueryTaskResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryTaskResponse) SetResultMsg(v string) *QueryTaskResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryTaskResponse) SetRequestId(v string) *QueryTaskResponse {
+	s.RequestId = &v
+	return s
+}
+
+func (s *QueryTaskResponse) SetSuccess(v bool) *QueryTaskResponse {
+	s.Success = &v
+	return s
+}
+
+func (s *QueryTaskResponse) SetData(v []*OutcallTask) *QueryTaskResponse {
+	s.Data = v
+	return s
+}
+
+type ImportDispatcherOrderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 请求唯一 ID，建议全局唯一
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 租户id
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 实例code
+	InstanceCode *string `json:"instance_code,omitempty" xml:"instance_code,omitempty" require:"true"`
+	// 外呼任务编码
+	TaskCode *string `json:"task_code,omitempty" xml:"task_code,omitempty" require:"true"`
+	// 外呼调度时间，实际拨打时间大于等于该时间，建议格式：yyyy-MM-dd HH:mm:ss
+	CallTime *string `json:"call_time,omitempty" xml:"call_time,omitempty" require:"true"`
+	// 失效时间，建议格式：yyyy-MM-dd HH:mm:ss，默认 7 天
+	ExpirationTime *string `json:"expiration_time,omitempty" xml:"expiration_time,omitempty"`
+	// 触达用户列表，单次上限 100
+	CustomerList []*Customer `json:"customer_list,omitempty" xml:"customer_list,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ImportDispatcherOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ImportDispatcherOrderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ImportDispatcherOrderRequest) SetAuthToken(v string) *ImportDispatcherOrderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetRequestId(v string) *ImportDispatcherOrderRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetTenantId(v string) *ImportDispatcherOrderRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetInstanceCode(v string) *ImportDispatcherOrderRequest {
+	s.InstanceCode = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetTaskCode(v string) *ImportDispatcherOrderRequest {
+	s.TaskCode = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetCallTime(v string) *ImportDispatcherOrderRequest {
+	s.CallTime = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetExpirationTime(v string) *ImportDispatcherOrderRequest {
+	s.ExpirationTime = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderRequest) SetCustomerList(v []*Customer) *ImportDispatcherOrderRequest {
+	s.CustomerList = v
+	return s
+}
+
+type ImportDispatcherOrderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 请求唯一 ID
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
+	// 是否成功
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s ImportDispatcherOrderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ImportDispatcherOrderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ImportDispatcherOrderResponse) SetReqMsgId(v string) *ImportDispatcherOrderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderResponse) SetResultCode(v string) *ImportDispatcherOrderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderResponse) SetResultMsg(v string) *ImportDispatcherOrderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderResponse) SetRequestId(v string) *ImportDispatcherOrderResponse {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ImportDispatcherOrderResponse) SetSuccess(v bool) *ImportDispatcherOrderResponse {
+	s.Success = &v
+	return s
+}
+
+type ExecuteVoiceinspectionRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 租户 ID
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 业务空间实例编码，如 demo
+	InstanceCode *string `json:"instance_code,omitempty" xml:"instance_code,omitempty" require:"true"`
+	// 质检规则集 ID，如 qc-heiniu-v1
+	QcRuleSetId *string `json:"qc_rule_set_id,omitempty" xml:"qc_rule_set_id,omitempty" require:"true"`
+	// 对话文本
+	VoiceText *string `json:"voice_text,omitempty" xml:"voice_text,omitempty" require:"true"`
+	// 录音地址
+	VoiceUrl *string `json:"voice_url,omitempty" xml:"voice_url,omitempty"`
+	// 调用方批次 ID
+	BatchId *string `json:"batch_id,omitempty" xml:"batch_id,omitempty"`
+	// 调用方通话唯一标识
+	ExternalCallId *string `json:"external_call_id,omitempty" xml:"external_call_id,omitempty"`
+}
+
+func (s ExecuteVoiceinspectionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecuteVoiceinspectionRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetAuthToken(v string) *ExecuteVoiceinspectionRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetTenantId(v string) *ExecuteVoiceinspectionRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetInstanceCode(v string) *ExecuteVoiceinspectionRequest {
+	s.InstanceCode = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetQcRuleSetId(v string) *ExecuteVoiceinspectionRequest {
+	s.QcRuleSetId = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetVoiceText(v string) *ExecuteVoiceinspectionRequest {
+	s.VoiceText = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetVoiceUrl(v string) *ExecuteVoiceinspectionRequest {
+	s.VoiceUrl = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetBatchId(v string) *ExecuteVoiceinspectionRequest {
+	s.BatchId = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionRequest) SetExternalCallId(v string) *ExecuteVoiceinspectionRequest {
+	s.ExternalCallId = &v
+	return s
+}
+
+type ExecuteVoiceinspectionResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 质检记录 ID
+	QcRecordId *string `json:"qc_record_id,omitempty" xml:"qc_record_id,omitempty"`
+	// ACCEPTED 表示异步任务已受理
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 本次提交的批次 ID
+	BatchId *string `json:"batch_id,omitempty" xml:"batch_id,omitempty"`
+	// 外部通话唯一标识
+	ExternalCallId *string `json:"external_call_id,omitempty" xml:"external_call_id,omitempty"`
+}
+
+func (s ExecuteVoiceinspectionResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecuteVoiceinspectionResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetReqMsgId(v string) *ExecuteVoiceinspectionResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetResultCode(v string) *ExecuteVoiceinspectionResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetResultMsg(v string) *ExecuteVoiceinspectionResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetQcRecordId(v string) *ExecuteVoiceinspectionResponse {
+	s.QcRecordId = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetStatus(v string) *ExecuteVoiceinspectionResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetBatchId(v string) *ExecuteVoiceinspectionResponse {
+	s.BatchId = &v
+	return s
+}
+
+func (s *ExecuteVoiceinspectionResponse) SetExternalCallId(v string) *ExecuteVoiceinspectionResponse {
+	s.ExternalCallId = &v
+	return s
+}
+
+type QueryVoiceinspectionRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 租户 ID
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 业务空间实例编码
+	InstanceCode *string `json:"instance_code,omitempty" xml:"instance_code,omitempty" require:"true"`
+	// execute 接口返回的质检记录 ID
+	QcRecordId *string `json:"qc_record_id,omitempty" xml:"qc_record_id,omitempty" require:"true"`
+}
+
+func (s QueryVoiceinspectionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryVoiceinspectionRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryVoiceinspectionRequest) SetAuthToken(v string) *QueryVoiceinspectionRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionRequest) SetTenantId(v string) *QueryVoiceinspectionRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionRequest) SetInstanceCode(v string) *QueryVoiceinspectionRequest {
+	s.InstanceCode = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionRequest) SetQcRecordId(v string) *QueryVoiceinspectionRequest {
+	s.QcRecordId = &v
+	return s
+}
+
+type QueryVoiceinspectionResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// qc_record_id
+	QcRecordId *string `json:"qc_record_id,omitempty" xml:"qc_record_id,omitempty"`
+	// 异步任务状态，如 PROCESSING、COMPLETED、FAILED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 100 分制总分
+	TotalScore *int64 `json:"total_score,omitempty" xml:"total_score,omitempty"`
+	// result
+	Result *string `json:"result,omitempty" xml:"result,omitempty"`
+	// 质检规则命中明细
+	Checklist []*string `json:"checklist,omitempty" xml:"checklist,omitempty" type:"Repeated"`
+}
+
+func (s QueryVoiceinspectionResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryVoiceinspectionResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryVoiceinspectionResponse) SetReqMsgId(v string) *QueryVoiceinspectionResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetResultCode(v string) *QueryVoiceinspectionResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetResultMsg(v string) *QueryVoiceinspectionResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetQcRecordId(v string) *QueryVoiceinspectionResponse {
+	s.QcRecordId = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetStatus(v string) *QueryVoiceinspectionResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetTotalScore(v int64) *QueryVoiceinspectionResponse {
+	s.TotalScore = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetResult(v string) *QueryVoiceinspectionResponse {
+	s.Result = &v
+	return s
+}
+
+func (s *QueryVoiceinspectionResponse) SetChecklist(v []*string) *QueryVoiceinspectionResponse {
+	s.Checklist = v
+	return s
+}
+
+type UpdateRobotagentpromptRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 租户id
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 业务空间
+	InstanceCode *string `json:"instance_code,omitempty" xml:"instance_code,omitempty" require:"true"`
+	// agentid
+	RobotCode *string `json:"robot_code,omitempty" xml:"robot_code,omitempty" require:"true"`
+	// 提示词内容
+	SysContentAgent *string `json:"sys_content_agent,omitempty" xml:"sys_content_agent,omitempty" require:"true"`
+	// 敏感词定义
+	SensitiveWordRegex *string `json:"sensitive_word_regex,omitempty" xml:"sensitive_word_regex,omitempty"`
+	// 敏感词回复
+	SensitiveWordReply *string `json:"sensitive_word_reply,omitempty" xml:"sensitive_word_reply,omitempty"`
+	// 开常白
+	OpeningContent *string `json:"opening_content,omitempty" xml:"opening_content,omitempty"`
+	// 音色
+	VoiceCode *string `json:"voice_code,omitempty" xml:"voice_code,omitempty"`
+	// 语速
+	SpeechRate *int64 `json:"speech_rate,omitempty" xml:"speech_rate,omitempty"`
+}
+
+func (s UpdateRobotagentpromptRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateRobotagentpromptRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateRobotagentpromptRequest) SetAuthToken(v string) *UpdateRobotagentpromptRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetTenantId(v string) *UpdateRobotagentpromptRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetInstanceCode(v string) *UpdateRobotagentpromptRequest {
+	s.InstanceCode = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetRobotCode(v string) *UpdateRobotagentpromptRequest {
+	s.RobotCode = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetSysContentAgent(v string) *UpdateRobotagentpromptRequest {
+	s.SysContentAgent = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetSensitiveWordRegex(v string) *UpdateRobotagentpromptRequest {
+	s.SensitiveWordRegex = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetSensitiveWordReply(v string) *UpdateRobotagentpromptRequest {
+	s.SensitiveWordReply = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetOpeningContent(v string) *UpdateRobotagentpromptRequest {
+	s.OpeningContent = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetVoiceCode(v string) *UpdateRobotagentpromptRequest {
+	s.VoiceCode = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptRequest) SetSpeechRate(v int64) *UpdateRobotagentpromptRequest {
+	s.SpeechRate = &v
+	return s
+}
+
+type UpdateRobotagentpromptResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// agentid
+	FlowId *string `json:"flow_id,omitempty" xml:"flow_id,omitempty"`
+}
+
+func (s UpdateRobotagentpromptResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateRobotagentpromptResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateRobotagentpromptResponse) SetReqMsgId(v string) *UpdateRobotagentpromptResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptResponse) SetResultCode(v string) *UpdateRobotagentpromptResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptResponse) SetResultMsg(v string) *UpdateRobotagentpromptResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UpdateRobotagentpromptResponse) SetFlowId(v string) *UpdateRobotagentpromptResponse {
+	s.FlowId = &v
+	return s
+}
+
 type Client struct {
 	Endpoint                *string
 	RegionId                *string
@@ -661,10 +1333,11 @@ type Client struct {
 	MaxRequestsPerHost      *int
 }
 
-/**
- * Init client with Config
- * @param config config contains the necessary information to create a client
- */
+// Description:
+//
+// # Init client with Config
+//
+// @param config - config contains the necessary information to create a client
 func NewClient(config *Config) (*Client, error) {
 	client := new(Client)
 	err := client.Init(config)
@@ -672,7 +1345,7 @@ func NewClient(config *Config) (*Client, error) {
 }
 
 func (client *Client) Init(config *Config) (_err error) {
-	if tea.BoolValue(util.IsUnset(tea.ToMap(config))) {
+	if tea.BoolValue(util.IsUnset(config)) {
 		_err = tea.NewSDKError(map[string]interface{}{
 			"code":    "ParameterMissing",
 			"message": "'config' can not be unset",
@@ -701,16 +1374,23 @@ func (client *Client) Init(config *Config) (_err error) {
 	return nil
 }
 
-/**
- * Encapsulate the request and invoke the network
- * @param action api name
- * @param protocol http or https
- * @param method e.g. GET
- * @param pathname pathname of every api
- * @param request which contains request params
- * @param runtime which controls some details of call api, such as retry times
- * @return the response
- */
+// Description:
+//
+// # Encapsulate the request and invoke the network
+//
+// @param action - api name
+//
+// @param protocol - http or https
+//
+// @param method - e.g. GET
+//
+// @param pathname - pathname of every api
+//
+// @param request - which contains request params
+//
+// @param runtime - which controls some details of call api, such as retry times
+//
+// @return the response
 func (client *Client) DoRequest(version *string, action *string, protocol *string, method *string, pathname *string, request map[string]interface{}, headers map[string]*string, runtime *util.RuntimeOptions) (_result map[string]interface{}, _err error) {
 	_err = tea.Validate(runtime)
 	if _err != nil {
@@ -761,7 +1441,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.0.0"),
+				"sdk_version":      tea.String("1.0.1"),
 				"_prod_code":       tea.String("DTCALLAGENT"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -819,10 +1499,11 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 	return _resp, _err
 }
 
-/**
- * Description: 通过租户ID、业务Code、通话的唯一识别ID以及通话时间查询呼叫详情数据
- * Summary: 呼叫详情查询
- */
+// Description:
+//
+// Description: 通过租户ID、业务Code、通话的唯一识别ID以及通话时间查询呼叫详情数据
+//
+// Summary: 呼叫详情查询
 func (client *Client) QueryVoiceserviceQuerycalldetail(request *QueryVoiceserviceQuerycalldetailRequest) (_result *QueryVoiceserviceQuerycalldetailResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -835,10 +1516,11 @@ func (client *Client) QueryVoiceserviceQuerycalldetail(request *QueryVoiceservic
 	return _result, _err
 }
 
-/**
- * Description: 通过租户ID、业务Code、通话的唯一识别ID以及通话时间查询呼叫详情数据
- * Summary: 呼叫详情查询
- */
+// Description:
+//
+// Description: 通过租户ID、业务Code、通话的唯一识别ID以及通话时间查询呼叫详情数据
+//
+// Summary: 呼叫详情查询
 func (client *Client) QueryVoiceserviceQuerycalldetailEx(request *QueryVoiceserviceQuerycalldetailRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryVoiceserviceQuerycalldetailResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -853,10 +1535,11 @@ func (client *Client) QueryVoiceserviceQuerycalldetailEx(request *QueryVoiceserv
 	return _result, _err
 }
 
-/**
- * Description: 通知类外呼
- * Summary: 通知类外呼
- */
+// Description:
+//
+// Description: 通知类外呼
+//
+// Summary: 通知类外呼
 func (client *Client) SendVoiceserviceSinglecall(request *SendVoiceserviceSinglecallRequest) (_result *SendVoiceserviceSinglecallResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -869,10 +1552,11 @@ func (client *Client) SendVoiceserviceSinglecall(request *SendVoiceserviceSingle
 	return _result, _err
 }
 
-/**
- * Description: 通知类外呼
- * Summary: 通知类外呼
- */
+// Description:
+//
+// Description: 通知类外呼
+//
+// Summary: 通知类外呼
 func (client *Client) SendVoiceserviceSinglecallEx(request *SendVoiceserviceSinglecallRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SendVoiceserviceSinglecallResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -887,10 +1571,11 @@ func (client *Client) SendVoiceserviceSinglecallEx(request *SendVoiceserviceSing
 	return _result, _err
 }
 
-/**
- * Description: 说明需要配合接入智能外呼回调接口联合使用，语音平台发起呼叫后会把转换后的语音文本回传给接入方，接入方把下一步的执行动作返回给语音平台
- * Summary: 交互类外呼
- */
+// Description:
+//
+// Description: 说明需要配合接入智能外呼回调接口联合使用，语音平台发起呼叫后会把转换后的语音文本回传给接入方，接入方把下一步的执行动作返回给语音平台
+//
+// Summary: 交互类外呼
 func (client *Client) SendVoiceserviceSmartcall(request *SendVoiceserviceSmartcallRequest) (_result *SendVoiceserviceSmartcallResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -903,10 +1588,11 @@ func (client *Client) SendVoiceserviceSmartcall(request *SendVoiceserviceSmartca
 	return _result, _err
 }
 
-/**
- * Description: 说明需要配合接入智能外呼回调接口联合使用，语音平台发起呼叫后会把转换后的语音文本回传给接入方，接入方把下一步的执行动作返回给语音平台
- * Summary: 交互类外呼
- */
+// Description:
+//
+// Description: 说明需要配合接入智能外呼回调接口联合使用，语音平台发起呼叫后会把转换后的语音文本回传给接入方，接入方把下一步的执行动作返回给语音平台
+//
+// Summary: 交互类外呼
 func (client *Client) SendVoiceserviceSmartcallEx(request *SendVoiceserviceSmartcallRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SendVoiceserviceSmartcallResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -914,6 +1600,186 @@ func (client *Client) SendVoiceserviceSmartcallEx(request *SendVoiceserviceSmart
 	}
 	_result = &SendVoiceserviceSmartcallResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.dtcallagent.voiceservice.smartcall.send"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 外呼任务查询接口
+//
+// Summary: 外呼任务查询接口
+func (client *Client) QueryTask(request *QueryTaskRequest) (_result *QueryTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryTaskResponse{}
+	_body, _err := client.QueryTaskEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 外呼任务查询接口
+//
+// Summary: 外呼任务查询接口
+func (client *Client) QueryTaskEx(request *QueryTaskRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryTaskResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.dtcallagent.task.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 对外批量收单接口
+//
+// Summary: 对外批量收单接口
+func (client *Client) ImportDispatcherOrder(request *ImportDispatcherOrderRequest) (_result *ImportDispatcherOrderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ImportDispatcherOrderResponse{}
+	_body, _err := client.ImportDispatcherOrderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 对外批量收单接口
+//
+// Summary: 对外批量收单接口
+func (client *Client) ImportDispatcherOrderEx(request *ImportDispatcherOrderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ImportDispatcherOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ImportDispatcherOrderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.dtcallagent.dispatcher.order.import"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 黑牛质检接口
+//
+// Summary: 黑牛质检接口
+func (client *Client) ExecuteVoiceinspection(request *ExecuteVoiceinspectionRequest) (_result *ExecuteVoiceinspectionResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExecuteVoiceinspectionResponse{}
+	_body, _err := client.ExecuteVoiceinspectionEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 黑牛质检接口
+//
+// Summary: 黑牛质检接口
+func (client *Client) ExecuteVoiceinspectionEx(request *ExecuteVoiceinspectionRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ExecuteVoiceinspectionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ExecuteVoiceinspectionResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.dtcallagent.voiceinspection.execute"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 黑牛质检接口查询结果
+//
+// Summary: 黑牛质检接口查询结果
+func (client *Client) QueryVoiceinspection(request *QueryVoiceinspectionRequest) (_result *QueryVoiceinspectionResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryVoiceinspectionResponse{}
+	_body, _err := client.QueryVoiceinspectionEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 黑牛质检接口查询结果
+//
+// Summary: 黑牛质检接口查询结果
+func (client *Client) QueryVoiceinspectionEx(request *QueryVoiceinspectionRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryVoiceinspectionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryVoiceinspectionResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.dtcallagent.voiceinspection.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 数小言支持提示词编辑
+//
+// Summary: 数小言支持提示词编辑
+func (client *Client) UpdateRobotagentprompt(request *UpdateRobotagentpromptRequest) (_result *UpdateRobotagentpromptResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateRobotagentpromptResponse{}
+	_body, _err := client.UpdateRobotagentpromptEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 数小言支持提示词编辑
+//
+// Summary: 数小言支持提示词编辑
+func (client *Client) UpdateRobotagentpromptEx(request *UpdateRobotagentpromptRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateRobotagentpromptResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UpdateRobotagentpromptResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.dtcallagent.robotagentprompt.update"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
